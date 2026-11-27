@@ -1,5 +1,13 @@
 import userData from '../fixtures/users/user-data.json'
 
+// Bug conhecido do site demo OrangeHRM (erro de JS ao abrir My Info).
+// Ignorado aqui para não bloquear o fluxo testado.
+Cypress.on('uncaught:exception', (err) => {
+  if (err.message.includes('map')) {
+    return false
+  }
+})
+
 describe('Orange HRM Tests', () => {
 
   const selectorsList = {
@@ -16,10 +24,12 @@ describe('Orange HRM Tests', () => {
     genericField: ".oxd-input",
     dateField: "[placeholder='yyyy-dd-mm']",
     dateCloseButton: ".--close",
-    submitButton: "[type='submit']"
+    submitButton: "[type='submit']",
+    nationalityField: ".oxd-select-text-input",
+    maritalStatusField: ".oxd-select-text",
   }
 
-  it.only('User Info Update - Success', () => {
+  it('User Info Update - Success', () => {
     cy.visit('/auth/login')
     cy.get(selectorsList.usernameField).type(userData.userSuccess.username)
     cy.get(selectorsList.passwordField).type(userData.userSuccess.password)
@@ -37,7 +47,12 @@ describe('Orange HRM Tests', () => {
     cy.get(selectorsList.dateCloseButton).click()
     cy.get(selectorsList.dateField).eq(1).clear().type('2000-11-11')
     cy.get(selectorsList.dateCloseButton).click()
-    cy.get(selectorsList.submitButton).eq(0).click()
+
+    cy.get(selectorsList.nationalityField).eq(0).click({ force: true })
+    cy.get('[role="listbox"]').contains('American').click()
+    cy.get(selectorsList.maritalStatusField).eq(1).click({ force: true })
+    cy.get('[role="listbox"]').contains('Married').click()
+    cy.get(selectorsList.submitButton).eq(0).click({ force: true })
     cy.get('body').should('contain', 'Successfully Update')
     cy.get('.oxd-text--toast-message')
   })
