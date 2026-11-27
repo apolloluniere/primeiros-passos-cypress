@@ -1,5 +1,8 @@
 import userData from '../fixtures/users/user-data.json'
 
+import LoginPage from '../pages/LoginPage.js'
+const loginPage = new LoginPage()
+
 // Bug conhecido do site demo OrangeHRM (erro de JS ao abrir My Info).
 // Ignorado aqui para não bloquear o fluxo testado.
 Cypress.on('uncaught:exception', (err) => {
@@ -30,10 +33,14 @@ describe('Orange HRM Tests', () => {
   }
 
   it('User Info Update - Success', () => {
-    cy.visit('/auth/login')
-    cy.get(selectorsList.usernameField).type(userData.userSuccess.username)
-    cy.get(selectorsList.passwordField).type(userData.userSuccess.password)
-    cy.get(selectorsList.loginButton).click()
+    loginPage.accessLoginPage()
+    //cy.visit('/auth/login')
+
+    loginPage.loginWithUser(userData.userSuccess.username, userData.userSuccess.password)
+    // cy.get(selectorsList.usernameField).type(userData.userSuccess.username)
+    // cy.get(selectorsList.passwordField).type(userData.userSuccess.password)
+    // cy.get(selectorsList.loginButton).click()
+
     cy.location('pathname', { timeout: 10000}).should('equal', '/web/index.php/dashboard/index')
     cy.get(selectorsList.dashBoardGrid)
     cy.get(selectorsList.myInfoButton).click()
@@ -57,10 +64,14 @@ describe('Orange HRM Tests', () => {
     cy.get('.oxd-text--toast-message')
   })
   it('Login - Fail', () => {
-    cy.visit('/auth/login')
-    cy.get(selectorsList.usernameField).type(userData.userFail.username)
-    cy.get(selectorsList.passwordField).type(userData.userFail.password)
-    cy.get(selectorsList.loginButton).click()
+    loginPage.accessLoginPage()
+    //cy.visit('/auth/login')
+
+    loginPage.loginWithUser(userData.userFail.username, userData.userFail.password)
+    // cy.get(selectorsList.usernameField).type(userData.userFail.username)
+    // cy.get(selectorsList.passwordField).type(userData.userFail.password)
+    // cy.get(selectorsList.loginButton).click()
+    
     cy.get(selectorsList.wrongCredentialAlert)
   })
 })
