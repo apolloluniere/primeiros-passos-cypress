@@ -1,0 +1,13 @@
+class MenuPage {
+    
+    selectors = {
+        myInfoButton: "[href='/web/index.php/pim/viewMyDetails']",
+    }
+    
+    accessMyInfo() {
+        cy.get(this.selectors.myInfoButton).click()
+        
+    }
+
+}
+export default MenuPage

@@ -1,13 +1,19 @@
 class LoginPage {
     
+    selectors = {
+        usernameField: "[name='username']",
+        passwordField: "[name='password']",
+        loginButton: "[type='submit']",
+    }
+
     accessLoginPage() {
         cy.visit('auth/login')
     }
 
-    loginWithUser(username,password) {
-        cy.get("[name='username']").type(username)
-        cy.get("[name='password']").type(password)
-        cy.get("[type='submit']").click()
+    loginWithAnyUser(username,password) {
+        cy.get(this.selectors.usernameField).type(username)
+        cy.get(this.selectors.passwordField).type(password)
+        cy.get(this.selectors.loginButton).click()
     }
 }
 

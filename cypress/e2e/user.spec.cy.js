@@ -1,7 +1,11 @@
 import userData from '../fixtures/users/user-data.json'
-
 import LoginPage from '../pages/LoginPage.js'
+import DashboardPage from '../pages/DashboardPage.js'
+import MenuPage from '../pages/menuPage.js'
+
 const loginPage = new LoginPage()
+const dashboardPage = new DashboardPage()
+const menuPage = new MenuPage()
 
 // Bug conhecido do site demo OrangeHRM (erro de JS ao abrir My Info).
 // Ignorado aqui para não bloquear o fluxo testado.
@@ -17,8 +21,7 @@ describe('Orange HRM Tests', () => {
     usernameField: "[name='username']",
     passwordField: "[name='password']",
     loginButton: "[type='submit']",
-    sectionTitleTopBar: ".oxd-topbar-header-breadcrumb-module",
-    dashBoardGrid: ".oxd-text--h6",
+    dashboardGrid: ".oxd-text--h6",
     wrongCredentialAlert: "[role='alert']",
     myInfoButton: "[href='/web/index.php/pim/viewMyDetails']",
     firstNameField: "[name='firstName']",
@@ -32,18 +35,22 @@ describe('Orange HRM Tests', () => {
     maritalStatusField: ".oxd-select-text",
   }
 
-  it('User Info Update - Success', () => {
+  it.only('User Info Update - Success', () => {
     loginPage.accessLoginPage()
     //cy.visit('/auth/login')
 
-    loginPage.loginWithUser(userData.userSuccess.username, userData.userSuccess.password)
+    loginPage.loginWithAnyUser(userData.userSuccess.username, userData.userSuccess.password)
     // cy.get(selectorsList.usernameField).type(userData.userSuccess.username)
     // cy.get(selectorsList.passwordField).type(userData.userSuccess.password)
     // cy.get(selectorsList.loginButton).click()
+    
+    dashboardPage.checkDashboardPage()
+    // cy.location('pathname', { timeout: 10000}).should('equal', '/web/index.php/dashboard/index')
+    // cy.get(selectorsList.dashboardGrid)
 
-    cy.location('pathname', { timeout: 10000}).should('equal', '/web/index.php/dashboard/index')
-    cy.get(selectorsList.dashBoardGrid)
-    cy.get(selectorsList.myInfoButton).click()
+    menuPage.accessMyInfo()
+    // cy.get(selectorsList.myInfoButton).click()
+
     cy.get(selectorsList.firstNameField, {timeout: 10000}).clear().type('FirstName')
     cy.get(selectorsList.middleName).clear().type('MiddleNameTest')
     cy.get(selectorsList.lastNameField).clear().type('LastNameTest')
@@ -63,6 +70,7 @@ describe('Orange HRM Tests', () => {
     cy.get('body').should('contain', 'Successfully Update')
     cy.get('.oxd-text--toast-message')
   })
+
   it('Login - Fail', () => {
     loginPage.accessLoginPage()
     //cy.visit('/auth/login')
@@ -71,7 +79,7 @@ describe('Orange HRM Tests', () => {
     // cy.get(selectorsList.usernameField).type(userData.userFail.username)
     // cy.get(selectorsList.passwordField).type(userData.userFail.password)
     // cy.get(selectorsList.loginButton).click()
-    
+
     cy.get(selectorsList.wrongCredentialAlert)
   })
 })
