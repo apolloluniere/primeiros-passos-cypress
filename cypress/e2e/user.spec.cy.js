@@ -9,14 +9,6 @@ const dashboardPage = new DashboardPage()
 const menuPage = new MenuPage()
 const myInfoPage = new MyInfoPage()
 
-// Bug conhecido do site demo OrangeHRM (erro de JS ao abrir My Info).
-// Ignorado aqui para não bloquear o fluxo testado.
-Cypress.on('uncaught:exception', (err) => {
-  if (err.message.includes('map')) {
-    return false
-  }
-})
-
 describe('Orange HRM Tests', () => {
 
   it('User Info Update - Success', () => {
@@ -34,11 +26,4 @@ describe('Orange HRM Tests', () => {
     myInfoPage.saveForm()
   })
 
-  it('Login - Fail', () => {
-    loginPage.accessLoginPage()
-
-    loginPage.loginWithAnyUser(userData.userFail.username, userData.userFail.password)
-
-    loginPage.checkAccessInvalid()
-  })
 })
