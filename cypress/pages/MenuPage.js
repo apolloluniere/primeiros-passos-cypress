@@ -1,11 +1,15 @@
 class MenuPage {
     
-    selectors = {
-        myInfoButton: "[href='/web/index.php/pim/viewMyDetails']",
+    selectorsList() {
+        const selectors = {
+            myInfoButton: "[href='/web/index.php/pim/viewMyDetails']",
+        }
+
+        return selectors
     }
     
     accessMyInfo() {
-        cy.get(this.selectors.myInfoButton).click()
+        cy.get(this.selectorsList().myInfoButton).click()
         
     }
 

@@ -1,10 +1,14 @@
 class LoginPage {
     
-    selectors = {
-        usernameField: "[name='username']",
-        passwordField: "[name='password']",
-        loginButton: "[type='submit']",
-        wrongCredentialAlert: "[role='alert']",
+    selectorsList() {
+        const selectors = {
+            usernameField: "[name='username']",
+            passwordField: "[name='password']",
+            loginButton: "[type='submit']",
+            wrongCredentialAlert: "[role='alert']",
+        }
+
+        return selectors
     }
 
     accessLoginPage() {
@@ -12,13 +16,13 @@ class LoginPage {
     }
 
     loginWithAnyUser(username,password) {
-        cy.get(this.selectors.usernameField).type(username)
-        cy.get(this.selectors.passwordField).type(password)
-        cy.get(this.selectors.loginButton).click()
+        cy.get(this.selectorsList().usernameField).type(username)
+        cy.get(this.selectorsList().passwordField).type(password)
+        cy.get(this.selectorsList().loginButton).click()
     }
 
     checkAccessInvalid() {
-        cy.get(this.selectors.wrongCredentialAlert).should('be.visible')
+        cy.get(this.selectorsList().wrongCredentialAlert).should('be.visible')
     }
 }
 

@@ -1,12 +1,16 @@
 class DashboardPage {
     
-    selectors = {
-        dashboardGrid: ".oxd-text--h6",
+    selectorsList() {
+        const selectors = {
+            dashboardGrid: ".oxd-text--h6",
+        }
+
+        return selectors
     }
 
     checkDashboardPage() {
         cy.location('pathname', { timeout: 10000 }).should('equal', '/web/index.php/dashboard/index')
-        cy.get(this.selectors.dashboardGrid).should('be.visible')
+        cy.get(this.selectorsList().dashboardGrid).should('be.visible')
     }
 }
 
