@@ -7,7 +7,7 @@ This project utilizes Cypress to automate the testing of a login feature and a u
 npm install
 ```
 
-> NOTE:
+> NOTE
 
 >
 > it is necessary to have node installed 
