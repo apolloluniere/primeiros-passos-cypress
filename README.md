@@ -8,4 +8,5 @@ npm install
 ```
 
 > NOTE:
+>
 > it is necessary to have node installed 
