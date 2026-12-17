@@ -1,5 +1,7 @@
 # Automação de testes E2E com Cypress – OrangeHRM
 
+![Testes Cypress](https://github.com/apolloluniere/primeiros-passos-cypress/actions/workflows/cypress.yml/badge.svg)
+
 Projeto de automação de testes do sistema de RH **OrangeHRM** (site de demonstração), feito em JavaScript com Cypress.
 
 ## O que é testado
