@@ -4,7 +4,7 @@ import DashboardPage from '../pages/DashboardPage.js'
 import MenuPage from '../pages/MenuPage.js'
 import MyInfoPage from '../pages/MyInfoPage.js'
 
-const Chance = require('chance');
+import Chance from 'chance'
 
 const chance = new Chance();
 const loginPage = new LoginPage()
@@ -32,7 +32,7 @@ describe('Orange HRM Tests', () => {
 
     menuPage.accessMyInfo()
 
-    myInfoPage.fillPersonalDetails(chance.first(), chance.string(), chance.last())
+    myInfoPage.fillPersonalDetails(chance.first(), chance.last(), chance.last())
     myInfoPage.fillEmployeeDetails('EmployeeId', 'OtherId', 'DriversLicenseNumber', '2026-11-11', '2000-11-11')
     myInfoPage.fillStatus()
     myInfoPage.saveForm()
