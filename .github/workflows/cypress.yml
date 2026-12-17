@@ -1,0 +1,15 @@
+name: Testes Cypress
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Rodar os testes
+        uses: cypress-io/github-action@v7
