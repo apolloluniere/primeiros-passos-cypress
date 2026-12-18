@@ -45,4 +45,4 @@ Ao abrir a página **My Info**, o próprio site de demonstração gera um erro d
 
 ## Autor
 
-**Apollo Luniere** – [LinkedIn](https://www.linkedin.com/in/apollo-luniere-7273a93b6)
+**Apollo Luniere** – [LinkedIn](https://www.linkedin.com/in/apolloluniere)
